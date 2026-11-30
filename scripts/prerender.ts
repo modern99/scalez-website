@@ -178,6 +178,25 @@ function main(): void {
     writeFileSync(path.join(distDir, "blog", `${post.slug}.html`), html, "utf8");
   }
 
+  // 404-Seite: Cloudflare Pages liefert dist/404.html mit HTTP-Status 404 für alle
+  // URLs ohne passende Datei (es gibt bewusst keinen SPA-Fallback in _redirects).
+  // Die React-App rendert dort NotFound. noindex steht schon im statischen HTML,
+  // damit Google unbekannte URLs nicht als Kopie der Startseite (Soft-404) sieht.
+  const ROBOTS_INDEX = /<meta name="robots" content="[^"]*" \/>/;
+  if (!ROBOTS_INDEX.test(template)) {
+    fail('Robots-Meta-Tag in dist/index.html nicht gefunden (für 404.html benötigt).');
+  }
+  const notFoundHead = buildHead({
+    title: "Seite nicht gefunden – ScaleZ",
+    description: "Die angeforderte Seite existiert nicht. Zurück zur Startseite.",
+    canonical: `${SITE_URL}/`,
+  }).replace(/\n\s*<link rel="canonical"[^>]*>/, "");
+  const notFoundHtml = replaceSeoDefaults(template, notFoundHead).replace(
+    ROBOTS_INDEX,
+    '<meta name="robots" content="noindex, follow" />',
+  );
+  writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf8");
+
   const sitemap = buildSitemap();
   writeFileSync(path.join(distDir, "sitemap.xml"), sitemap, "utf8");
 

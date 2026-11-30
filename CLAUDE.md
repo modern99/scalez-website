@@ -151,8 +151,8 @@ Das lokale Fallback-Tool `tools/content-editor.html` (Copy-Paste bzw. GitHub-Tok
 Den entsprechenden Objekt-Block aus dem Array entfernen.
 
 Bei Jobs genügt das auch für Google: Nach dem nächsten Build/Deploy verschwinden
-die statische Detailseite und der Sitemap-Eintrag, die URL fällt auf einen
-noindex-Fallback ohne JobPosting-Markup zurück — Google entfernt die Anzeige.
+die statische Detailseite und der Sitemap-Eintrag, die URL liefert HTTP 404
+(`dist/404.html`, noindex) — Google entfernt die Anzeige.
 Alternativ kann vorab `validThrough` gesetzt werden (Anzeige läuft dann automatisch ab).
 
 ---
@@ -230,6 +230,10 @@ Alle Formulare: Turnstile-Bot-Schutz (optional), Zod-Validierung, Datenschutz-Ch
 - **Build-Befehl:** `npm run build`
 - **Output-Verzeichnis:** `dist/`
 - **Cloudflare-Konfig:** `public/_headers` und `public/_redirects`
+- **Kein SPA-Fallback:** Jede Route existiert als statische Datei (`scripts/prerender.ts`
+  schreibt `<route>.html`, `blog/<slug>.html`, `jobs/<slug>.html`). Alles andere liefert
+  `dist/404.html` mit Status 404. Neue feste Route → in `src/data/pageMeta.ts` ergänzen,
+  sonst ist sie live nur per Client-Navigation erreichbar und gibt beim direkten Aufruf 404.
 - Kein manuelles Deployment nötig — Push auf `main` triggert automatisch den Build
 
 **Nach Inhaltsänderungen (nur `src/data/content.ts`) committen und pushen:**
