@@ -1,10 +1,12 @@
 // Läuft nach `vite build` (siehe package.json): erzeugt pro Stellenanzeige eine
 // statische HTML-Seite mit JobPosting-JSON-LD (Google for Jobs liest das Markup
-// so ohne JavaScript-Rendering) und generiert die sitemap.xml aus den Inhalten.
+// so ohne JavaScript-Rendering), dazu statische Köpfe (Titel, Beschreibung,
+// Canonical) für alle festen Seiten und Blogartikel, und generiert die sitemap.xml.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { blogPosts, jobPostings } from "../src/data/content";
+import { PAGE_META } from "../src/data/pageMeta";
 import { SITE_URL, buildJobPostingJsonLd, escapeHtml, jobUrl } from "../src/lib/jobPostingSchema";
 
 const MARKER_START = "<!-- seo:defaults:start -->";
@@ -47,10 +49,17 @@ function truncate(text: string, max = 155): string {
   return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-function buildJobHead(job: (typeof jobPostings)[number]): string {
-  const canonical = jobUrl(job.slug);
-  const title = escapeHtml(`${job.title} | ScaleZ Jobs`);
-  const description = escapeHtml(truncate(job.teaser));
+type HeadData = {
+  title: string;
+  description: string;
+  canonical: string;
+  type?: "website" | "article";
+  jsonLd?: object | null;
+};
+
+function buildHead({ title: rawTitle, description: rawDescription, canonical, type = "website", jsonLd }: HeadData): string {
+  const title = escapeHtml(rawTitle);
+  const description = escapeHtml(truncate(rawDescription));
   const ogImage = `${SITE_URL}/og-image.png`;
 
   const lines = [
@@ -59,7 +68,7 @@ function buildJobHead(job: (typeof jobPostings)[number]): string {
     `<link rel="canonical" href="${canonical}" />`,
     `<meta property="og:title" content="${title}" />`,
     `<meta property="og:description" content="${description}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${type}" />`,
     `<meta property="og:locale" content="de_CH" />`,
     `<meta property="og:url" content="${canonical}" />`,
     `<meta property="og:image" content="${ogImage}" />`,
@@ -72,7 +81,6 @@ function buildJobHead(job: (typeof jobPostings)[number]): string {
     `<meta name="twitter:image" content="${ogImage}" />`,
   ];
 
-  const jsonLd = buildJobPostingJsonLd(job);
   if (jsonLd) {
     lines.push(
       `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\\u003c")}</script>`,
@@ -80,6 +88,19 @@ function buildJobHead(job: (typeof jobPostings)[number]): string {
   }
 
   return lines.map((line) => `    ${line}`).join("\n");
+}
+
+function buildJobHead(job: (typeof jobPostings)[number]): string {
+  return buildHead({
+    title: `${job.title} | ScaleZ Jobs`,
+    description: job.teaser,
+    canonical: jobUrl(job.slug),
+    jsonLd: buildJobPostingJsonLd(job),
+  });
+}
+
+function pageUrl(route: string): string {
+  return route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}`;
 }
 
 function replaceSeoDefaults(template: string, replacement: string): string {
@@ -95,17 +116,7 @@ function isExpired(job: (typeof jobPostings)[number]): boolean {
 }
 
 function buildSitemap(): string {
-  const staticRoutes = [
-    "/",
-    "/unternehmen",
-    "/kandidaten",
-    "/jobs",
-    "/blog",
-    "/ueber-uns",
-    "/kontakt",
-    "/impressum",
-    "/datenschutz",
-  ];
+  const staticRoutes = Object.keys(PAGE_META);
 
   const entries: string[] = [
     ...staticRoutes.map((route) => `  <url><loc>${SITE_URL}${route === "/" ? "/" : route}</loc></url>`),
@@ -139,6 +150,34 @@ function main(): void {
     writeFileSync(path.join(distDir, "jobs", `${job.slug}.html`), html, "utf8");
   }
 
+  // Feste Seiten: "/kontakt" → kontakt.html (Cloudflare Pages liefert /kontakt ohne
+  // Endung aus). Sonst sähen Crawler ohne JavaScript überall dieselben Standard-
+  // Metadaten aus index.html. "/" bleibt index.html: Die Datei ist zugleich der
+  // SPA-Fallback für unbekannte URLs und darf daher kein Canonical tragen; ihre
+  // Standardwerte in index.html entsprechen PAGE_META["/"].
+  for (const [route, meta] of Object.entries(PAGE_META)) {
+    if (route === "/") continue;
+    const html = replaceSeoDefaults(template, buildHead({ ...meta, canonical: pageUrl(route) }));
+    writeFileSync(path.join(distDir, `${route.slice(1)}.html`), html, "utf8");
+  }
+
+  mkdirSync(path.join(distDir, "blog"), { recursive: true });
+  for (const post of blogPosts) {
+    if (!SLUG_PATTERN.test(post.slug)) {
+      fail(`Ungültiger Blog-Slug "${post.slug}" (nur lowercase, Ziffern, Bindestriche).`);
+    }
+    const html = replaceSeoDefaults(
+      template,
+      buildHead({
+        title: `${post.title} | ScaleZ Blog`,
+        description: post.teaser ?? post.title,
+        canonical: `${SITE_URL}/blog/${post.slug}`,
+        type: "article",
+      }),
+    );
+    writeFileSync(path.join(distDir, "blog", `${post.slug}.html`), html, "utf8");
+  }
+
   const sitemap = buildSitemap();
   writeFileSync(path.join(distDir, "sitemap.xml"), sitemap, "utf8");
 
@@ -153,7 +192,7 @@ function main(): void {
 
   const urlCount = (sitemap.match(/<loc>/g) ?? []).length;
   console.log(
-    `[prerender] ${jobPostings.length} Job-Seite(n) nach dist/jobs/ geschrieben, sitemap.xml mit ${urlCount} URLs generiert.`,
+    `[prerender] ${Object.keys(PAGE_META).length} feste Seite(n), ${blogPosts.length} Blog-Seite(n) und ${jobPostings.length} Job-Seite(n) geschrieben, sitemap.xml mit ${urlCount} URLs generiert.`,
   );
 }
 

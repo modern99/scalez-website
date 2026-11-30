@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import maxImg from "@/assets/max-schoenpflug-portrait.jpeg";
 import kevinImg from "@/assets/kevin-kigle-portrait.jpeg";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const aboutSchema = {
   "@context": "https://schema.org",
@@ -40,8 +41,8 @@ export default function UeberUnsPage() {
   return (
     <>
       <Seo
-        title="Über ScaleZ – Schweizer Recruiting-Boutique"
-        description="Hinter ScaleZ stehen Menschen mit klarer Meinung und direktem Stil. Executive Search in Zürich für Bauwesen, Immobilien und Industrie."
+        title={PAGE_META["/ueber-uns"].title}
+        description={PAGE_META["/ueber-uns"].description}
         path="/ueber-uns"
       />
       <Helmet>

@@ -10,6 +10,7 @@ import { submitContactForm } from "@/lib/contact-api";
 import PrivacyNotice from "@/components/PrivacyNotice";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
@@ -112,8 +113,8 @@ export default function UnternehmenPage() {
   return (
     <>
       <Seo
-        title="Personalvermittlung für Unternehmen – ScaleZ Zürich"
-        description="Diskrete Direktansprache, handverlesene Shortlist in unter 30 Tagen. ScaleZ besetzt Schlüsselpositionen in Bauwesen, Immobilien, Gebäudetechnik und Industrie."
+        title={PAGE_META["/unternehmen"].title}
+        description={PAGE_META["/unternehmen"].description}
         path="/unternehmen"
       />
       <section className="pt-32 pb-16">

@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 import { jobPostings } from "@/data/content";
 import { applyHref } from "@/lib/applyHref";
 
@@ -46,8 +47,8 @@ export default function JobsPage() {
   return (
     <>
       <Seo
-        title="Offene Stellen bei ScaleZ Partnern in der Schweiz"
-        description="Handverlesene Positionen in Bauwesen, Immobilien, Gebäudetechnik, Elektrotechnik und Industrie – vermittelt über ScaleZ aus Zürich."
+        title={PAGE_META["/jobs"].title}
+        description={PAGE_META["/jobs"].description}
         path="/jobs"
       />
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-16">

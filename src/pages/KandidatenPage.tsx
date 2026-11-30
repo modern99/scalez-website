@@ -26,6 +26,7 @@ import {
 import PrivacyNotice from "@/components/PrivacyNotice";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 
@@ -165,8 +166,8 @@ export default function KandidatenPage() {
   return (
     <>
       <Seo
-        title={"Diskret den n\u00e4chsten Karriereschritt finden \u2013 ScaleZ"}
-        description={"ScaleZ vermittelt Fach- und F\u00fchrungskr\u00e4fte vertraulich in passende Positionen. Verdeckte Stellen, bessere Konditionen, keine Kosten f\u00fcr Kandidat:innen."}
+        title={PAGE_META["/kandidaten"].title}
+        description={PAGE_META["/kandidaten"].description}
         path="/kandidaten"
       />
       <section className="pt-32 pb-16">

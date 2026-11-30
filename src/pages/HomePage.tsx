@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Building2, Home, Cpu, Zap, Cog, HeartPulse } 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const fadeUp = {
   initial: { opacity: 0, y: 40 },
@@ -220,8 +221,8 @@ export default function HomePage() {
   return (
     <>
       <Seo
-        title="ScaleZ – Fachkräftevermittlung & Headhunting Zürich"
-        description="ScaleZ ist die Schweizer Recruiting-Boutique für Bauwesen, Immobilien, Gebäudetechnik und Industrie. Direkt, diskret, ergebnisorientiert – Sitz in Zürich."
+        title={PAGE_META["/"].title}
+        description={PAGE_META["/"].description}
         path="/"
       />
       <section className="relative flex min-h-[calc(100svh-72px)] items-center overflow-hidden pt-24 lg:pt-8">

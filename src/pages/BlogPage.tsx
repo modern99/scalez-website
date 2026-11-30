@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 import { blogPosts } from "@/data/content";
 
 const fadeUp = {
@@ -19,8 +20,8 @@ export default function BlogPage() {
   return (
     <>
       <Seo
-        title="Blog – Markt, Talent und Perspektive | ScaleZ"
-        description="Praxisnahe Einblicke, Markttrends und Know-how zu Recruiting, Karriere und der Besetzung anspruchsvoller Positionen in der DACH-Region."
+        title={PAGE_META["/blog"].title}
+        description={PAGE_META["/blog"].description}
         path="/blog"
       />
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-16">

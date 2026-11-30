@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const fadeUp = {
   initial: { opacity: 0, y: 40 },
@@ -325,8 +326,8 @@ export default function DatenschutzPage() {
   return (
     <>
       <Seo
-        title="Datenschutzerklärung – ScaleZ GmbH"
-        description="Wie ScaleZ Personendaten nach revDSG und DSGVO bearbeitet: Datenkategorien, Zwecke, Rechtsgrundlagen, Empfänger und Ihre Rechte."
+        title={PAGE_META["/datenschutz"].title}
+        description={PAGE_META["/datenschutz"].description}
         path="/datenschutz"
       />
       <section className="pt-32 pb-14">

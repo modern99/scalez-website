@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const fadeUp = {
   initial: { opacity: 0, y: 40 },
@@ -12,8 +13,8 @@ export default function ImpressumPage() {
   return (
     <>
       <Seo
-        title="Impressum – ScaleZ GmbH"
-        description="Impressum der ScaleZ GmbH, Frankentalerstrasse 54, 8049 Zürich. Angaben zu Geschäftsführung und Handelsregister."
+        title={PAGE_META["/impressum"].title}
+        description={PAGE_META["/impressum"].description}
         path="/impressum"
       />
       <section className="pt-32 pb-14">

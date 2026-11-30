@@ -11,6 +11,7 @@ import { Helmet } from "react-helmet-async";
 import PrivacyNotice from "@/components/PrivacyNotice";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import Seo from "@/components/Seo";
+import { PAGE_META } from "@/data/pageMeta";
 
 const contactPageSchema = {
   "@context": "https://schema.org",
@@ -97,8 +98,8 @@ export default function KontaktPage() {
   return (
     <>
       <Seo
-        title={"Kontakt \u2013 ScaleZ GmbH Z\u00fcrich"}
-        description="Direkt mit ScaleZ in Kontakt: Kontaktformular, Telefon +41 79 704 60 00, E-Mail info@scale-z.ch. Antwort innerhalb von 48 Stunden."
+        title={PAGE_META["/kontakt"].title}
+        description={PAGE_META["/kontakt"].description}
         path="/kontakt"
       />
       <Helmet>
