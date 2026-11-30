@@ -115,15 +115,55 @@ function isExpired(job: (typeof jobPostings)[number]): boolean {
   );
 }
 
+const GERMAN_MONTHS: Record<string, number> = {
+  januar: 1, februar: 2, "märz": 3, maerz: 3, april: 4, mai: 5, juni: 6,
+  juli: 7, august: 8, september: 9, oktober: 10, november: 11, dezember: 12,
+};
+
+/** "16. Mai 2026" oder "2026-05-16" → "2026-05-16"; sonst undefined. */
+function toIsoDate(value: string): string | undefined {
+  const trimmed = value.trim();
+  if (isValidIsoDate(trimmed)) return trimmed;
+  const match = /^(\d{1,2})\.\s*([A-Za-zÄÖÜäöü]+)\s+(\d{4})$/.exec(trimmed);
+  const month = match ? GERMAN_MONTHS[match[2].toLowerCase()] : undefined;
+  if (!match || !month) return undefined;
+  const iso = `${match[3]}-${String(month).padStart(2, "0")}-${match[1].padStart(2, "0")}`;
+  return isValidIsoDate(iso) ? iso : undefined;
+}
+
+function newest(dates: (string | undefined)[]): string | undefined {
+  return dates.filter((d): d is string => Boolean(d)).sort().at(-1);
+}
+
+function sitemapEntry(loc: string, lastmod?: string): string {
+  return `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+}
+
 function buildSitemap(): string {
-  const staticRoutes = Object.keys(PAGE_META);
+  const activeJobs = jobPostings.filter((job) => !isExpired(job));
+  const blogDates = new Map<string, string | undefined>();
+  for (const post of blogPosts) {
+    const iso = toIsoDate(post.publishedAt);
+    if (!iso) {
+      console.warn(`[prerender] Warnung: Blog "${post.slug}": publishedAt "${post.publishedAt}" nicht lesbar, kein lastmod.`);
+    }
+    blogDates.set(post.slug, iso);
+  }
+
+  // lastmod nur, wo ein verlässliches Datum existiert: Übersichtsseiten erhalten das
+  // Datum des neuesten Eintrags. Die übrigen festen Seiten haben kein Änderungsdatum
+  // in den Daten – ein geratenes lastmod würde Google eher schaden, daher weggelassen.
+  const routeLastmod: Record<string, string | undefined> = {
+    "/jobs": newest(activeJobs.map((job) => job.datePosted)),
+    "/blog": newest([...blogDates.values()]),
+  };
 
   const entries: string[] = [
-    ...staticRoutes.map((route) => `  <url><loc>${SITE_URL}${route === "/" ? "/" : route}</loc></url>`),
-    ...blogPosts.map((post) => `  <url><loc>${SITE_URL}/blog/${post.slug}</loc></url>`),
-    ...jobPostings
-      .filter((job) => !isExpired(job))
-      .map((job) => `  <url><loc>${jobUrl(job.slug)}</loc><lastmod>${job.datePosted}</lastmod></url>`),
+    ...Object.keys(PAGE_META).map((route) =>
+      sitemapEntry(`${SITE_URL}${route === "/" ? "/" : route}`, routeLastmod[route]),
+    ),
+    ...blogPosts.map((post) => sitemapEntry(`${SITE_URL}/blog/${post.slug}`, blogDates.get(post.slug))),
+    ...activeJobs.map((job) => sitemapEntry(jobUrl(job.slug), job.datePosted)),
   ];
 
   return [
