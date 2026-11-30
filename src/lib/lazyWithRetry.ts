@@ -21,7 +21,7 @@ const RELOAD_FLAG = "chunk-reload-attempted";
  * Import auch nach dem Reload noch fehl (also kein Deploy-Problem, sondern ein
  * echter Fehler), wird die Exception normal an die ErrorBoundary weitergereicht.
  */
-export function lazyWithRetry<T extends ComponentType<never>>(
+export function lazyWithRetry<T extends ComponentType<object>>(
   factory: () => Promise<{ default: T }>,
 ) {
   return lazy(async () => {

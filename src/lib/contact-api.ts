@@ -8,7 +8,7 @@ import {
 
 export const CONTACT_API_PATH = "/api/contact";
 export { MAX_ATTACHMENT_COUNT, MAX_TOTAL_ATTACHMENT_BYTES } from "./contact-contract";
-const allowedAttachmentMimeTypes = new Set(ALLOWED_ATTACHMENT_MIME_TYPES);
+const allowedAttachmentMimeTypes = new Set<string>(ALLOWED_ATTACHMENT_MIME_TYPES);
 
 export function formatFileSize(bytes: number) {
   if (bytes < 1024) {

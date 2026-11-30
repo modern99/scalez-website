@@ -19,6 +19,18 @@ import {
 // (Einrückung, "= [", "\n];") mit der realen Datei übereinstimmen.
 const realContent = readFileSync(path.resolve(__dirname, "../data/content.ts"), "utf8");
 
+// Slugs der echten Einträge in Datei-Reihenfolge. Die Tests leiten Nachbarn
+// daraus ab, statt Slugs fest zu verdrahten – sonst bricht der Test, sobald
+// eine Stelle oder ein Artikel über den Admin-Bereich gelöscht wird.
+function realSlugs(arrayName: "jobPostings" | "blogPosts"): string[] {
+  const start = realContent.indexOf(`export const ${arrayName}`);
+  const end = realContent.indexOf("\n];", start);
+  const section = realContent.slice(start, end);
+  return [...section.matchAll(/^ {4}slug: "([^"]+)"/gm)].map((m) => m[1]);
+}
+const jobSlugs = realSlugs("jobPostings");
+const blogSlugs = realSlugs("blogPosts");
+
 const jobEntry: JobEntry = {
   slug: "test-stelle-bern",
   title: 'Test "Stelle" (m/w/d)',
@@ -103,9 +115,14 @@ describe("Validierung", () => {
 });
 
 describe("Chirurgie an der echten content.ts", () => {
+  it("findet genug echte Einträge für die Nachbar-Prüfungen", () => {
+    expect(jobSlugs.length).toBeGreaterThanOrEqual(4);
+    expect(blogSlugs.length).toBeGreaterThanOrEqual(4);
+  });
+
   it("fügt einen Job am Array-Ende ein", () => {
     const updated = insertEntry(realContent, "job", buildJobBlock(jobEntry));
-    const lastExisting = updated.indexOf('slug: "verkaufsingenieur-hlk-gebaeudeautomation-zuerich"');
+    const lastExisting = updated.indexOf(`slug: "${jobSlugs.at(-1)}"`);
     const inserted = updated.indexOf('slug: "test-stelle-bern"');
     expect(inserted).toBeGreaterThan(lastExisting);
     expect(hasSlugIn(updated, "jobPostings", "test-stelle-bern")).toBe(true);
@@ -115,36 +132,39 @@ describe("Chirurgie an der echten content.ts", () => {
   it("fügt einen Blogartikel am Array-Anfang ein (Typ-Annotation bleibt intakt)", () => {
     const updated = insertEntry(realContent, "blog", buildBlogBlock(blogEntry));
     const inserted = updated.indexOf('slug: "test-artikel"');
-    const firstExisting = updated.indexOf('slug: "12-jahre-erfahrung-aber-nicht-ueber-29"');
+    const firstExisting = updated.indexOf(`slug: "${blogSlugs[0]}"`);
     expect(inserted).toBeGreaterThan(-1);
     expect(inserted).toBeLessThan(firstExisting);
     expect(updated).toContain("BlogPost[] = [");
   });
 
   it("ersetzt einen bestehenden Job in-place", () => {
-    const changed = { ...jobEntry, slug: "bauingenieur-infrastruktur-bern", title: "Geänderter Titel (m/w/d)" };
-    const updated = replaceEntry(realContent, "jobPostings", "bauingenieur-infrastruktur-bern", buildJobBlock(changed));
+    const [target, neighbour] = jobSlugs;
+    const changed = { ...jobEntry, slug: target, title: "Geänderter Titel (m/w/d)" };
+    const updated = replaceEntry(realContent, "jobPostings", target, buildJobBlock(changed));
     expect(updated).toContain("Geänderter Titel (m/w/d)");
     // Der alte Eintrag ist ersetzt, nicht dupliziert
-    expect(updated.match(/slug: "bauingenieur-infrastruktur-bern"/g)).toHaveLength(1);
+    expect(updated.split(`slug: "${target}"`)).toHaveLength(2);
     // Nachbar-Einträge unversehrt
-    expect(hasSlugIn(updated, "jobPostings", "bauingenieur-verkehrsplanung-tiefbau-bern")).toBe(true);
+    expect(hasSlugIn(updated, "jobPostings", neighbour)).toBe(true);
   });
 
   it("löscht genau einen Eintrag, Nachbarn bleiben unversehrt", () => {
-    const updated = deleteEntry(realContent, "jobPostings", "service-elektroinstallateur-efz-kriens");
-    expect(hasSlugAnywhere(updated, "service-elektroinstallateur-efz-kriens")).toBe(false);
-    expect(hasSlugIn(updated, "jobPostings", "projektleiter-siedlungswasserwirtschaft-werkleitungen")).toBe(true);
-    expect(hasSlugIn(updated, "jobPostings", "projektleiter-projektingenieur-infrastruktur-strassen-kunstbauten-zuerich")).toBe(true);
+    const [first, before, target, after] = jobSlugs;
+    const updated = deleteEntry(realContent, "jobPostings", target);
+    expect(hasSlugAnywhere(updated, target)).toBe(false);
+    expect(hasSlugIn(updated, "jobPostings", before)).toBe(true);
+    expect(hasSlugIn(updated, "jobPostings", after)).toBe(true);
     // Struktur weiterhin chirurgiefähig
-    expect(() => deleteEntry(updated, "jobPostings", "bauingenieur-infrastruktur-bern")).not.toThrow();
+    expect(() => deleteEntry(updated, "jobPostings", first)).not.toThrow();
   });
 
   it("löscht einen Blogartikel mit verschachtelten Sections sauber", () => {
-    const updated = deleteEntry(realContent, "blogPosts", "es-hat-gematcht");
-    expect(hasSlugAnywhere(updated, "es-hat-gematcht")).toBe(false);
-    expect(hasSlugIn(updated, "blogPosts", "12-jahre-erfahrung-aber-nicht-ueber-29")).toBe(true);
-    expect(hasSlugIn(updated, "blogPosts", "lohnjahr-2025-baugewerbe-realitaetscheck")).toBe(true);
+    const [, before, target, after] = blogSlugs;
+    const updated = deleteEntry(realContent, "blogPosts", target);
+    expect(hasSlugAnywhere(updated, target)).toBe(false);
+    expect(hasSlugIn(updated, "blogPosts", before)).toBe(true);
+    expect(hasSlugIn(updated, "blogPosts", after)).toBe(true);
   });
 
   it("wirft bei unbekanntem Slug", () => {
