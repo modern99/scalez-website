@@ -7,6 +7,8 @@ https://www.scale-z.ch/ueber-uns
 https://www.scale-z.ch/kontakt
 https://www.scale-z.ch/impressum
 https://www.scale-z.ch/datenschutz
+https://www.scale-z.ch/blog/lohn-immobilienbewirtschafter-schweiz-2026
+https://www.scale-z.ch/blog/lohn-architekt-schweiz-2026
 https://www.scale-z.ch/blog/loehne-gebaeudetechnik-hlk-schweiz-2026
 https://www.scale-z.ch/blog/loehne-elektrobranche-schweiz-2026
 https://www.scale-z.ch/blog/fachkraeftemangel-schweiz-2026-berufe
@@ -53,3 +55,7 @@ https://www.scale-z.ch/jobs/elektro-grossprojektleiter-pharma-muenchenstein
 https://www.scale-z.ch/jobs/immobilienbewirtschafter-zuerich
 https://www.scale-z.ch/jobs/architekt-entwurfsplanung-zug
 https://www.scale-z.ch/jobs/entwurfsarchitekt-zuerich
+https://www.scale-z.ch/jobs/servicetechniker-brandmeldeanlagen-aargau
+https://www.scale-z.ch/jobs/servicetechniker-sicherheitsanlagen-olten
+https://www.scale-z.ch/jobs/verkaufsingenieur-gebaeudeautomation-zuerich
+https://www.scale-z.ch/jobs/projektingenieur-niederspannungsschaltanlagen-zuerich
