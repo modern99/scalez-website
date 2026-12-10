@@ -1346,6 +1346,126 @@ export const jobPostings: JobPosting[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "kuendigen-schweiz",
+    title: "Richtig kündigen in der Schweiz. Fristen, Form und Vorlage",
+    category: "Prozess",
+    readTime: "5 Min.",
+    publishedAt: "10. Dezember 2026",
+    teaser:
+      "Welche Frist gilt, wann deine Kündigung ankommen muss und was ins Schreiben gehört. Einfach erklärt nach Schweizer Recht.",
+    intro:
+      "Du kündigst in der Schweiz richtig, wenn deine Kündigung vor Beginn der Frist bei deinem Arbeitgeber eintrifft. Ohne andere Regel im Vertrag gilt nach der Probezeit im ersten Dienstjahr ein Monat, vom zweiten bis neunten Dienstjahr zwei Monate und danach drei Monate, jeweils auf Ende Monat. Schriftlich kündigen musst du nicht, ein eingeschriebener Brief schützt dich aber vor Streit.",
+    sections: [
+      {
+        id: "welche-kuendigungsfrist-gilt-fuer-mich",
+        title: "Welche Kündigungsfrist gilt für mich?",
+        paragraphs: [
+          "Das hängt davon ab, wie lange du schon in der Firma arbeitest. Steht in deinem Arbeitsvertrag oder im GAV nichts anderes, gelten die Fristen aus dem Obligationenrecht.",
+          "In der Probezeit beträgt die Frist 7 Kalendertage, und du kannst auf jeden beliebigen Tag kündigen. Im ersten Dienstjahr gilt eine Frist von einem Monat. Vom zweiten bis zum neunten Dienstjahr sind es zwei Monate, ab dem zehnten Dienstjahr drei Monate. Nach der Probezeit endet die Frist immer auf Ende eines Monats.",
+          "Quelle SECO, Art. 335b und 335c OR. Schau trotzdem zuerst in deinen Vertrag. Viele Firmen vereinbaren längere Fristen, gerade für Kader und Projektleitung.",
+        ],
+      },
+      {
+        id: "wann-muss-die-kuendigung-beim-arbeitgeber-sein",
+        title: "Wann muss die Kündigung beim Arbeitgeber sein?",
+        paragraphs: [
+          "Massgebend ist der Tag, an dem die Kündigung ankommt, nicht der Poststempel. Willst du mit einem Monat Frist auf Ende August gehen, muss deine Kündigung spätestens am 31. Juli bei deinem Arbeitgeber sein.",
+          "Verschick einen eingeschriebenen Brief deshalb rund zehn Tage vor Beginn der Frist. Denk daran, dass am Samstag keine eingeschriebene Post zugestellt wird. Gibst du die Kündigung persönlich ab, lass dir den Empfang mit Datum und Unterschrift bestätigen.",
+          "Kommt die Kündigung zu spät an, ist sie nicht ungültig. Dein Arbeitsverhältnis endet dann einfach erst am nächsten möglichen Termin, also oft einen Monat später als geplant. Das kann deinen Start beim neuen Arbeitgeber gefährden.",
+        ],
+      },
+      {
+        id: "muss-ich-schriftlich-kuendigen",
+        title: "Muss ich schriftlich kündigen?",
+        paragraphs: [
+          "Nein, nach Gesetz gilt auch eine mündliche Kündigung. Schriftlich musst du nur kündigen, wenn dein Vertrag, ein GAV oder ein Normalarbeitsvertrag das verlangt. Trotzdem empfehlen wir immer einen Brief, denn im Streitfall musst du beweisen, wann du gekündigt hast.",
+          "Eine Begründung brauchst du nicht. Nur wenn dein Arbeitgeber es verlangt, musst du den Grund schriftlich nennen.",
+        ],
+      },
+      {
+        id: "was-gehoert-in-ein-kuendigungsschreiben",
+        title: "Was gehört in ein Kündigungsschreiben?",
+        paragraphs: [
+          "Ein gutes Kündigungsschreiben ist kurz und eindeutig. Es braucht keine Erklärung und keine Entschuldigung. Schreib oben deinen Namen und deine Adresse hin, darunter Firma und Adresse deines Arbeitgebers. Danach folgen Ort und Datum sowie der Betreff «Kündigung meines Arbeitsvertrags».",
+          "Der wichtigste Satz nennt den Termin, zum Beispiel «Hiermit kündige ich meinen Arbeitsvertrag fristgerecht per 31. März 2027.» Bitte danach um eine schriftliche Bestätigung und um ein Arbeitszeugnis. Ein kurzer Dank ist freiwillig, er hinterlässt aber einen guten Eindruck. Zum Schluss unterschreibst du von Hand.",
+          "Mehr braucht es nicht. Halte dein Schreiben kurz und bleib sachlich, auch wenn du nicht im Guten gehst.",
+        ],
+      },
+      {
+        id: "kann-ich-meine-ferien-waehrend-der-kuendigungsfrist-beziehen",
+        title: "Kann ich meine Ferien während der Kündigungsfrist beziehen?",
+        paragraphs: [
+          "Ja, grundsätzlich schon. Offene Ferien solltest du wenn möglich noch während der Kündigungsfrist beziehen. Wann genau, sprichst du mit deinem Arbeitgeber ab. Plane das früh, damit am letzten Tag kein Guthaben übrig bleibt, über das ihr streiten müsst.",
+        ],
+      },
+      {
+        id: "darf-ich-waehrend-der-kuendigungsfrist-zu-vorstellungsgespraechen",
+        title: "Darf ich während der Kündigungsfrist zu Vorstellungsgesprächen?",
+        paragraphs: [
+          "Ja. Sobald gekündigt ist, muss dir dein Arbeitgeber Zeit für die Stellensuche geben, egal wer gekündigt hat. Bei einer Vollzeitstelle gilt etwa ein halber Tag pro Woche als angemessen. Sprich die Termine mit deinem Vorgesetzten ab.",
+        ],
+      },
+      {
+        id: "wann-bekomme-ich-mein-arbeitszeugnis",
+        title: "Wann bekomme ich mein Arbeitszeugnis?",
+        paragraphs: [
+          "Du kannst jederzeit ein Arbeitszeugnis verlangen, nicht erst am letzten Tag. Verlang es früh, denn du brauchst es oft schon für die nächste Bewerbung. Lies es genau durch und bitte um eine Korrektur, wenn etwas fehlt oder nicht stimmt.",
+        ],
+      },
+      {
+        id: "was-gilt-wenn-ich-nach-der-kuendigung-krank-werde",
+        title: "Was gilt, wenn ich nach der Kündigung krank werde?",
+        paragraphs: [
+          "Die Sperrfristen bei Krankheit oder Unfall schützen dich vor einer Kündigung durch den Arbeitgeber. Kündigst du selbst, kannst du dich darauf nicht berufen. Du darfst also auch kündigen, während du krank bist, und deine Frist läuft normal weiter.",
+        ],
+      },
+      {
+        id: "wann-ist-der-richtige-zeitpunkt-fuer-die-kuendigung",
+        title: "Wann ist der richtige Zeitpunkt für die Kündigung?",
+        paragraphs: [
+          "Kündige erst, wenn dein neuer Vertrag unterschrieben ist. Eine mündliche Zusage reicht nicht. Rechne dann rückwärts. Wann willst du beim neuen Arbeitgeber starten, wie lang ist deine Frist, und bis wann muss die Kündigung ankommen?",
+          "Wenn du mit ScaleZ wechselst, rechnen wir das mit dir durch und stimmen den Starttermin mit der neuen Firma ab.",
+        ],
+      },
+      {
+        id: "kann-ich-per-e-mail-kuendigen",
+        title: "Kann ich per E-Mail kündigen?",
+        paragraphs: [
+          "Wenn dein Vertrag keine Schriftform verlangt, ist auch eine Kündigung per E-Mail gültig. Sie ist im Streitfall aber schwer zu beweisen. Verlangt dein Vertrag Schriftform, reicht eine E-Mail in der Regel nicht.",
+        ],
+      },
+      {
+        id: "wie-kuendige-ich-in-der-probezeit",
+        title: "Wie kündige ich in der Probezeit?",
+        paragraphs: [
+          "In der Probezeit beträgt die Frist 7 Kalendertage und endet an jedem beliebigen Tag. Die Kündigung muss noch während der Probezeit bei deinem Arbeitgeber eintreffen.",
+        ],
+      },
+      {
+        id: "was-passiert-wenn-ich-die-frist-falsch-berechne",
+        title: "Was passiert, wenn ich die Frist falsch berechne?",
+        paragraphs: [
+          "Dann endet dein Arbeitsverhältnis erst am nächsten zulässigen Termin. Die Kündigung bleibt gültig, du bleibst einfach länger angestellt.",
+        ],
+      },
+      {
+        id: "muss-ich-bis-zum-letzten-tag-arbeiten",
+        title: "Muss ich bis zum letzten Tag arbeiten?",
+        paragraphs: [
+          "Ja, ausser dein Arbeitgeber stellt dich frei oder ihr vereinbart etwas anderes. Offene Ferien kannst du in der Regel in die Kündigungsfrist legen.",
+        ],
+      },
+      {
+        id: "hast-du-ein-neues-angebot",
+        title: "Hast du ein neues Angebot?",
+        paragraphs: [
+          "Bevor du kündigst, lohnt sich ein zweiter Blick auf Lohn, Pensum und Startdatum. Wir gehen das Angebot mit dir durch, kostenlos und diskret.",
+          "Melde Dich gerne bei uns für ein unverbindliches Erstgespräch!",
+        ],
+      },
+    ],
+  },
+  {
     slug: "lohn-immobilienbewirtschafter-schweiz-2026",
     title: "Lohn Immobilienbewirtschafter Schweiz 2026",
     category: "Markt",
