@@ -1346,6 +1346,116 @@ export const jobPostings: JobPosting[] = [
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "headhunter-fuer-fachkraefte",
+    title: "Was macht ein Headhunter für Fachkräfte? Ablauf, Kosten und Diskretion",
+    category: "Markt",
+    readTime: "6 Min.",
+    publishedAt: "10. Dezember 2026",
+    teaser:
+      "Was ein Headhunter für dich tut, was er kosten darf und woran du einen guten erkennst.",
+    intro:
+      "Ein Headhunter sucht im Auftrag einer Firma gezielt nach Fachkräften und spricht sie direkt an, oft für Stellen, die nie ausgeschrieben werden. Für dich ist das in der Regel kostenlos, denn die Firma bezahlt die Suche. Das Gesetz erlaubt zwar eine kleine Gebühr von Stellensuchenden, seriöse Headhunter in der Schweiz verlangen aber nichts.",
+    sections: [
+      {
+        id: "was-macht-ein-headhunter-genau",
+        title: "Was macht ein Headhunter genau?",
+        paragraphs: [
+          "Ein Headhunter bekommt von einer Firma den Auftrag, eine bestimmte Stelle zu besetzen. Er sucht dafür passende Leute, meist solche, die gar nicht aktiv suchen. Er ruft sie an, klärt im Gespräch, ob die Stelle passt, und stellt nur die passenden Profile vor.",
+          "Für dich heisst das, du musst nicht selbst suchen und keine Bewerbung schreiben. Der Headhunter kennt die Firma, das Team und die Gründe, warum die Stelle frei ist. Er bereitet dich auf die Gespräche vor und hilft dir beim Lohn.",
+        ],
+      },
+      {
+        id: "was-ist-der-unterschied-zum-temporaerbuero",
+        title: "Was ist der Unterschied zum Temporärbüro?",
+        paragraphs: [
+          "Ein Headhunter vermittelt dich in eine Festanstellung. Dein Arbeitsvertrag läuft direkt mit der neuen Firma. Bei einem Temporärbüro bist du dagegen beim Büro selbst angestellt und wirst an eine Firma ausgeliehen. Das Gesetz nennt das Personalverleih.",
+        ],
+      },
+      {
+        id: "kostet-mich-ein-headhunter-etwas",
+        title: "Kostet mich ein Headhunter etwas?",
+        paragraphs: [
+          "In der Regel nicht. Die Firma, die eine Stelle besetzen will, bezahlt den Headhunter. Bei ScaleZ zahlst du nichts, weder vorher noch nachher.",
+          "Das Arbeitsvermittlungsgesetz erlaubt Vermittlern trotzdem, von Stellensuchenden Geld zu verlangen. Die Einschreibegebühr beträgt höchstens CHF 45. Eine Provision darf höchstens 5 % des ersten Bruttojahreslohns ausmachen und ist nur geschuldet, wenn du über den Vermittler einen Vertrag abschliesst. Verlangt jemand Geld von dir, lies den Vertrag genau, bevor du unterschreibst.",
+        ],
+      },
+      {
+        id: "erfaehrt-mein-chef-davon",
+        title: "Erfährt mein Chef davon?",
+        paragraphs: [
+          "Nein, sofern der Headhunter seriös arbeitet. Das Gesetz verpflichtet Vermittler, Daten über Stellensuchende geheim zu halten und nur so weit zu bearbeiten, wie es für die Vermittlung nötig ist.",
+          "In der Praxis heisst das, dein Profil geht nur an Firmen, denen du vorher zugestimmt hast. Auf Wunsch zuerst ohne Namen. Bei ScaleZ telefonieren wir zu Zeiten, die dir passen, und schreiben an deine private Adresse.",
+        ],
+      },
+      {
+        id: "woher-hat-der-headhunter-meine-nummer",
+        title: "Woher hat der Headhunter meine Nummer?",
+        paragraphs: [
+          "Meist aus deinem LinkedIn Profil, aus Empfehlungen von Kollegen oder aus dem eigenen Netzwerk in der Branche. Ein seriöser Headhunter sagt dir offen, wie er auf dich gekommen ist, wenn du fragst.",
+        ],
+      },
+      {
+        id: "wie-laeuft-die-zusammenarbeit-ab",
+        title: "Wie läuft die Zusammenarbeit ab?",
+        paragraphs: [
+          "Alles beginnt mit einem ersten Gespräch von 15 bis 30 Minuten am Telefon. Ihr klärt dabei, was du suchst und was nicht. Danach stellt dir der Headhunter passende Stellen vor, mit Firma, Aufgaben und Rahmenbedingungen.",
+          "Erst wenn du einverstanden bist, geht dein Profil mit seiner Empfehlung an die Firma. Vor den Gesprächen bereitet er dich vor, danach holt er das Feedback der Firma ein. Kommt ein Angebot, hilft er dir, es einzuordnen, und verhandelt Lohn, Pensum und Startdatum mit.",
+        ],
+      },
+      {
+        id: "was-bringt-dir-ein-headhunter-gegenueber-einer-normalen-bewerbung",
+        title: "Was bringt dir ein Headhunter gegenüber einer normalen Bewerbung?",
+        paragraphs: [
+          "Der grösste Unterschied ist die Rückmeldung. Laut einer Umfrage von Indeed aus dem Mai 2026 hat die grosse Mehrheit der Stellensuchenden in der Schweiz zuletzt auf eine Bewerbung gar keine Antwort bekommen. Ein Headhunter holt das Feedback für dich ein, auch wenn es ein Nein ist.",
+          "Dazu kommt der Zugang. Viele Firmen lassen gezielt suchen, ohne ein Inserat zu schalten. Diese Stellen findest du auf keinem Jobportal.",
+        ],
+      },
+      {
+        id: "woran-erkennst-du-einen-serioesen-headhunter",
+        title: "Woran erkennst du einen seriösen Headhunter?",
+        paragraphs: [
+          "Ein seriöser Headhunter nennt dir die Firma, bevor er dein Profil weitergibt, und schickt deinen Lebenslauf nie ohne deine Zustimmung. Er kennt deinen Beruf und stellt dir konkrete Fragen dazu.",
+          "Geld verlangt er von dir keines. Er meldet sich auch dann, wenn es nicht klappt. Er verlangt auch nicht, dass du nur mit ihm arbeitest, denn solche Klauseln sind nach Gesetz nichtig.",
+        ],
+      },
+      {
+        id: "soll-ich-zurueckrufen-wenn-ich-gar-nicht-suche",
+        title: "Soll ich zurückrufen, wenn ich gar nicht suche?",
+        paragraphs: [
+          "Ja, ein kurzes Gespräch kostet dich nichts. Du erfährst, was dein Profil am Markt wert ist, und kannst danach immer noch Nein sagen.",
+        ],
+      },
+      {
+        id: "darf-ich-mit-mehreren-headhuntern-gleichzeitig-arbeiten",
+        title: "Darf ich mit mehreren Headhuntern gleichzeitig arbeiten?",
+        paragraphs: [
+          "Ja. Klauseln, die dir das verbieten, sind nichtig. Sag aber offen, wo du schon vorgestellt wurdest, damit keine Firma dein Profil doppelt bekommt.",
+        ],
+      },
+      {
+        id: "schickt-ein-headhunter-meinen-lebenslauf-ohne-erlaubnis-weiter",
+        title: "Schickt ein Headhunter meinen Lebenslauf ohne Erlaubnis weiter?",
+        paragraphs: [
+          "Ein seriöser Headhunter nie. Frag am Anfang nach, wie er das handhabt. Bei ScaleZ geht kein Profil ohne dein Okay an eine Firma.",
+        ],
+      },
+      {
+        id: "bekomme-ich-eine-rueckmeldung-wenn-es-nicht-klappt",
+        title: "Bekomme ich eine Rückmeldung, wenn es nicht klappt?",
+        paragraphs: [
+          "Bei ScaleZ ja, auf jede Anfrage. Frag bei jedem Headhunter am Anfang, wann und wie er sich meldet.",
+        ],
+      },
+      {
+        id: "lust-auf-ein-erstes-gespraech",
+        title: "Lust auf ein erstes Gespräch?",
+        paragraphs: [
+          "15 Minuten mit Kevin oder Max reichen, um zu klären, ob ein Wechsel für dich Sinn macht. Kostenlos und diskret.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "kuendigen-schweiz",
     title: "Richtig kündigen in der Schweiz. Fristen, Form und Vorlage",
     category: "Prozess",
